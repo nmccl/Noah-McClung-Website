@@ -13,6 +13,34 @@ export type WorkItem = {
 export const work: WorkItem[] = [
   {
     number: '01',
+    slug: 'dynamic-stats',
+    category: 'iOS',
+    title: 'Dynamic Stats',
+    tagline: 'Analytics, right in your Island.',
+    url: 'https://nmccl.github.io/DynamicStats-LandingPage/',
+    description:
+      'Dynamic Stats puts live numbers on your phone the moment you ship. YouTube views, App Store downloads, Instagram and TikTok metrics, and more, tracked automatically in the Dynamic Island, Lock Screen, and StandBy without ever opening the app.',
+    year: 2026,
+    pillars: [
+      {
+        title: 'Live',
+        description:
+          'Your metrics in the Dynamic Island, Lock Screen, and StandBy — updated every five minutes without touching the app.',
+      },
+      {
+        title: 'Automatic',
+        description:
+          'Tracking starts the moment you publish. No dashboard to configure, no session to start.',
+      },
+      {
+        title: 'Integrated',
+        description:
+          'Four platforms out of the box: YouTube, App Store Connect, Hacker News, and GitHub.',
+      },
+    ],
+  },
+  {
+    number: '02',
     slug: 'preflight',
     category: 'Software',
     title: 'PreFlight',
@@ -40,7 +68,7 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    number: '02',
+    number: '03',
     slug: 'onefocus',
     category: 'iOS · macOS',
     title: 'OneFocus',
@@ -68,7 +96,7 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    number: '03',
+    number: '04',
     slug: 'haze',
     category: 'iOS',
     title: 'Haze',
@@ -96,7 +124,7 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     slug: 'pomodorofocus',
     category: 'Web',
     title: 'PomodoroFocus',

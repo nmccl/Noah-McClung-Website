@@ -7,6 +7,7 @@ import { PageTransition } from '@/components/layout/PageTransition'
 import { Footer } from '@/components/layout/Footer'
 import { Home } from '@/pages/Home'
 import { Work } from '@/pages/Work'
+import { DynamicStats } from '@/pages/work/DynamicStats'
 import { Preflight } from '@/pages/work/Preflight'
 import { OneFocus } from '@/pages/work/OneFocus'
 import { Haze } from '@/pages/work/Haze'
@@ -36,6 +37,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Work />} />
+            <Route path="/work/dynamic-stats" element={<DynamicStats />} />
             <Route path="/work/preflight" element={<Preflight />} />
             <Route path="/work/onefocus" element={<OneFocus />} />
             <Route path="/work/haze" element={<Haze />} />
