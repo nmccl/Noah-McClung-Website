@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { Kicker } from '@/components/editorial/Kicker'
 import { Rule } from '@/components/editorial/Rule'
 import { Reveal, RevealLines } from '@/components/editorial/Reveal'
