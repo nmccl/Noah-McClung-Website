@@ -207,8 +207,11 @@ function render(g, uid) {
       </g>`;
   }).join("");
 
+  // ViewBox centered on cup body (x=96) with symmetric margins.
+  // Labels at x=200+ overflow outside the layout box; use overflow="visible"
+  // so they render without affecting the SVG's measured width.
   return `
-    <svg viewBox="${-PAD} 0 ${WIDTH + PAD} ${HEIGHT}" width="100%" role="img" aria-label="${g.label}" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="-20 0 232 ${HEIGHT}" width="100%" overflow="visible" role="img" aria-label="${g.label}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <clipPath id="${uid}-clip"><path d="${cupPath(inset, g.taper, g.belly, true)}"/></clipPath>
         <pattern id="${uid}-dots" width="6" height="6" patternUnits="userSpaceOnUse">
@@ -218,17 +221,17 @@ function render(g, uid) {
         <pattern id="${uid}-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
           <line x1="0" y1="0" x2="0" y2="5" style="stroke:${INK};stroke-opacity:.6;stroke-width:1.2"/></pattern>
       </defs>
-      <path d="${saucerPath}" opacity="${f(g.saucerO)}" style="fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round"/>
-      <path d="${handlePath(g.handle)}" opacity="${f(g.handleO)}" style="fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round"/>
+      <path d="${saucerPath}" opacity="${f(g.saucerO)}" style="fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke"/>
+      <path d="${handlePath(g.handle)}" opacity="${f(g.handleO)}" style="fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke"/>
       <g clip-path="url(#${uid}-clip)">
         <rect x="${f(r.x)}" y="${f(r.y + r.h - g.base - WALL)}" width="${f(r.w)}" height="${f(g.base + WALL)}" style="fill:${INK};fill-opacity:.07"/>
         ${layers}
       </g>
-      <path d="${cupPath(r, g.taper, g.belly, false)}" style="fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
+      <path d="${cupPath(r, g.taper, g.belly, false)}" style="fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke"/>
       <g opacity="${f(g.iceO)}">
         ${cubes}
-        <line x1="${f(g.straw.x1)}" y1="${f(g.straw.y1)}" x2="${f(g.straw.x2)}" y2="${f(g.straw.y2)}" style="stroke:${INK};stroke-width:7;stroke-linecap:round"/>
-        <line x1="${f(g.straw.x1)}" y1="${f(g.straw.y1)}" x2="${f(g.straw.x2)}" y2="${f(g.straw.y2)}" style="stroke:${PAPER};stroke-width:3;stroke-linecap:round"/>
+        <line x1="${f(g.straw.x1)}" y1="${f(g.straw.y1)}" x2="${f(g.straw.x2)}" y2="${f(g.straw.y2)}" style="stroke:${INK};stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke"/>
+        <line x1="${f(g.straw.x1)}" y1="${f(g.straw.y1)}" x2="${f(g.straw.x2)}" y2="${f(g.straw.y2)}" style="stroke:${PAPER};stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke"/>
       </g>
       ${callouts}
     </svg>`;
@@ -250,6 +253,53 @@ export class LayeredCup {
     this.duration = duration;
     this.uid = `cup${++counter}`;
     this.current = null;
+  }
+
+  /**
+   * Reveals a drink by filling layers from bottom to top (500 ms each),
+   * then calls onComplete. Respects prefers-reduced-motion.
+   */
+  reveal(drink, { onComplete } = {}) {
+    const target = layout(drink);
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || target.layers.length === 0) {
+      this.current = target;
+      this.element.innerHTML = render(target, this.uid);
+      onComplete?.();
+      return;
+    }
+    cancelAnimationFrame(this.frame);
+    const N = target.layers.length;
+    const layerDur = 500;
+    const totalDur = N * layerDur;
+    const start = performance.now();
+    const easeOut = (t) => 1 - (1 - t) ** 3;
+    const layerO = (i, elapsed) => {
+      const t = Math.min(Math.max(0, elapsed - i * layerDur) / layerDur, 1);
+      return easeOut(t);
+    };
+    // Initial frame: cup outline only, all layers transparent
+    this.element.innerHTML = render(
+      { ...target, layers: target.layers.map((l) => ({ ...l, o: 0 })), callouts: target.callouts.map((c) => ({ ...c, o: 0 })) },
+      this.uid,
+    );
+    const step = (now) => {
+      const elapsed = now - start;
+      const newLayers = target.layers.map((l, i) => ({ ...l, o: layerO(i, elapsed) }));
+      const newCallouts = target.callouts.map((c) => {
+        const li = target.layers.findIndex((l) => l.id === c.id);
+        return { ...c, o: layerO(li >= 0 ? li : N - 1, elapsed) };
+      });
+      this.element.innerHTML = render({ ...target, layers: newLayers, callouts: newCallouts }, this.uid);
+      if (elapsed < totalDur) {
+        this.frame = requestAnimationFrame(step);
+      } else {
+        this.current = target;
+        this.element.innerHTML = render(target, this.uid);
+        onComplete?.();
+      }
+    };
+    this.frame = requestAnimationFrame(step);
   }
 
   /** Shows a drink. Morphs from the previous one unless the visitor prefers reduced motion. */

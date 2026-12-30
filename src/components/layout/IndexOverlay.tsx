@@ -7,7 +7,7 @@ import { useNav } from '@/lib/nav-context'
 const EASE = [0.16, 1, 0.3, 1] as const
 
 const CS_NAV = [
-  { number: '01', label: 'Home', to: '/apps/coffee-suite' },
+  { number: '01', label: 'Home', to: '/apps/coffee-suite', fullLoad: true },
   { number: '02', label: 'Releases', to: '/apps/coffee-suite/releases' },
   { number: '03', label: 'Privacy', to: '/apps/coffee-suite/privacy' },
   { number: '04', label: 'Terms', to: '/apps/coffee-suite/terms' },
@@ -65,24 +65,38 @@ export function IndexOverlay() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.15 + i * 0.06, ease: EASE }}
                   >
-                    <Link
-                      to={item.to}
-                      className="group flex items-baseline justify-between gap-6 py-4 md:py-5"
-                    >
-                      <span className="flex items-baseline gap-4 md:gap-8">
-                        <span className="font-mono text-xs text-mute-on-ink">
-                          {item.number}
+                    {'fullLoad' in item && item.fullLoad ? (
+                      <a
+                        href={item.to}
+                        className="group flex items-baseline justify-between gap-6 py-4 md:py-5"
+                      >
+                        <span className="flex items-baseline gap-4 md:gap-8">
+                          <span className="font-mono text-xs text-mute-on-ink">{item.number}</span>
+                          <span className="font-sans text-[clamp(2.5rem,4vw+1rem,5rem)] leading-none font-medium tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-3">
+                            {item.label}
+                          </span>
                         </span>
-                        <span className="font-sans text-[clamp(2.5rem,4vw+1rem,5rem)] leading-none font-medium tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-3">
-                          {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        to={item.to}
+                        className="group flex items-baseline justify-between gap-6 py-4 md:py-5"
+                      >
+                        <span className="flex items-baseline gap-4 md:gap-8">
+                          <span className="font-mono text-xs text-mute-on-ink">
+                            {item.number}
+                          </span>
+                          <span className="font-sans text-[clamp(2.5rem,4vw+1rem,5rem)] leading-none font-medium tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-3">
+                            {item.label}
+                          </span>
                         </span>
-                      </span>
-                      {!isAppPage && (
-                        <span className="hidden font-serif text-md italic text-mute-on-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block">
-                          View
-                        </span>
-                      )}
-                    </Link>
+                        {!isAppPage && (
+                          <span className="hidden font-serif text-md italic text-mute-on-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block">
+                            View
+                          </span>
+                        )}
+                      </Link>
+                    )}
                   </motion.div>
                 </li>
               ))}

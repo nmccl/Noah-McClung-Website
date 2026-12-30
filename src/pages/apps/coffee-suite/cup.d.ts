@@ -4,6 +4,7 @@ declare module '/apps/coffee-suite/assets/cup.js' {
   export class LayeredCup {
     constructor(element: HTMLElement, options?: { duration?: number })
     set(drink: DrinkData): void
+    reveal(drink: DrinkData, options?: { onComplete?: () => void }): void
   }
 
   export function layout(drink: DrinkData): object

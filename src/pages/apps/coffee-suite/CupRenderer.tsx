@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
 import type { DrinkData } from './types'
 
-type CupInstance = { set: (d: DrinkData) => void }
+type CupInstance = {
+  set: (d: DrinkData) => void
+  reveal: (d: DrinkData, opts?: { onComplete?: () => void }) => void
+}
 type CupClass = new (el: HTMLElement, opts?: { duration?: number }) => CupInstance
 
 // cup.js sets window.CoffeeSuiteCup when it loads as a module script.
@@ -30,14 +33,18 @@ interface Props {
   drink: DrinkData
   className?: string
   duration?: number
+  revealMode?: boolean
+  onRevealComplete?: () => void
 }
 
-export function CupRenderer({ drink, className, duration = 600 }: Props) {
+export function CupRenderer({ drink, className, duration = 600, revealMode, onRevealComplete }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const instanceRef = useRef<CupInstance | null>(null)
   const drinkRef = useRef<DrinkData>(drink)
+  const onRevealCompleteRef = useRef(onRevealComplete)
 
   drinkRef.current = drink
+  onRevealCompleteRef.current = onRevealComplete
 
   useEffect(() => {
     let cancelled = false
@@ -48,7 +55,13 @@ export function CupRenderer({ drink, className, duration = 600 }: Props) {
         if (!instanceRef.current) {
           instanceRef.current = new CupClass(containerRef.current, { duration })
         }
-        instanceRef.current.set(drinkRef.current)
+        if (revealMode) {
+          instanceRef.current.reveal(drinkRef.current, {
+            onComplete: () => onRevealCompleteRef.current?.(),
+          })
+        } else {
+          instanceRef.current.set(drinkRef.current)
+        }
       })
       .catch(() => {
         // cup failed to load — container stays empty, not a hard error
@@ -59,7 +72,7 @@ export function CupRenderer({ drink, className, duration = 600 }: Props) {
     }
     // duration only matters on first construction; omit from deps intentionally.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drink])
+  }, [drink, revealMode])
 
   return <div ref={containerRef} className={className} />
 }

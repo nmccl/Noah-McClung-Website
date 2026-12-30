@@ -45,12 +45,15 @@ export function Masthead() {
       <div className="flex items-center justify-between px-[var(--gutter)] py-4 md:py-5">
         {/* Left */}
         {isAppPage ? (
-          <Link
-            to={appRoot}
-            className="font-mono text-micro tracking-[0.12em] uppercase"
-          >
-            {appName}
-          </Link>
+          isCoffeeSuite ? (
+            <a href={appRoot} className="font-mono text-micro tracking-[0.12em] uppercase">
+              {appName}
+            </a>
+          ) : (
+            <Link to={appRoot} className="font-mono text-micro tracking-[0.12em] uppercase">
+              {appName}
+            </Link>
+          )
         ) : (
           <Link
             to="/"
