@@ -1,166 +1,139 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { Kicker } from '@/components/editorial/Kicker'
-import { Rule } from '@/components/editorial/Rule'
-import { Meta } from '@/components/editorial/Meta'
-import { Reveal, RevealLines } from '@/components/editorial/Reveal'
 import { work } from '@/content/work'
+import { ProjectPage } from '@/pages/work/Project'
 
-const screenshots = [
-  '/images/dynamic-stats/screenshot-1.png',
-  '/images/dynamic-stats/screenshot-2.png',
-  '/images/dynamic-stats/screenshot-3.png',
-  '/images/dynamic-stats/screenshot-4.png',
-  '/images/dynamic-stats/screenshot-5.png',
+const surfaces = [
+  {
+    label: 'Dynamic Island',
+    heading: 'Always in motion.',
+    body: 'A Live Activity shows your latest numbers in the Dynamic Island, compact or expanded, updated every five minutes without opening the app.',
+    image: '/images/apps/dynamic-stats/mockups/device-dynamic-island.png',
+  },
+  {
+    label: 'Lock Screen',
+    heading: 'No unlock required.',
+    body: 'A permanent widget sits on your Lock Screen. During a session a Live Activity replaces it with the full picture: metrics, sparkline and elapsed time, for up to eight hours.',
+    image: '/images/apps/dynamic-stats/mockups/device-lock-screen.png',
+  },
+  {
+    label: 'StandBy',
+    heading: 'Readable from across the room.',
+    body: 'While your iPhone charges sideways, StandBy fills the screen with your live numbers in large, glanceable type.',
+    image: '/images/apps/dynamic-stats/mockups/device-insights.png',
+  },
 ]
 
-function ScreenshotSlideshow() {
-  const [current, setCurrent] = useState(0)
+const islands = [
+  { src: '/images/apps/dynamic-stats/live-activity/island-minimal.png', label: 'Minimal', w: '14%' },
+  { src: '/images/apps/dynamic-stats/live-activity/island-compact.png', label: 'Compact', w: '62%' },
+  { src: '/images/apps/dynamic-stats/live-activity/island-expanded.png', label: 'Expanded', w: '100%' },
+  { src: '/images/apps/dynamic-stats/live-activity/island-expanded-hackernews.png', label: 'Hacker News', w: '100%' },
+]
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      setCurrent((c) => (c + 1) % screenshots.length)
-    }, 4000)
-    return () => clearInterval(id)
-  }, [current])
+const platforms = [
+  'YouTube', 'Instagram', 'TikTok', 'X', 'RevenueCat', 'Shopify', 'Stripe',
+  'Mailchimp', 'Loops', 'Product Hunt', 'PostHog', 'App Store Connect', 'GitHub', 'Hacker News',
+]
 
-  const prev = () => setCurrent((c) => (c - 1 + screenshots.length) % screenshots.length)
-  const next = () => setCurrent((c) => (c + 1) % screenshots.length)
+const plans = [
+  { name: 'Free', total: 'Free', items: ['Live count in the app', 'Home Screen widget', 'Lock Screen widget', 'One platform'] },
+  {
+    name: 'Pro',
+    total: 'In-app',
+    items: ['Everything in Free', 'Live Lock Screen tracking', 'Starts when you publish', 'Every platform and account', 'Insights'],
+  },
+]
 
-  return (
-    <div className="relative w-full overflow-hidden border border-line bg-paper" style={{ aspectRatio: '16/10' }}>
-      {screenshots.map((src, i) => (
-        <img
-          key={src}
-          src={src}
-          alt={`Dynamic Stats screenshot ${i + 1}`}
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${i === current ? 'opacity-100' : 'opacity-0'}`}
-        />
-      ))}
-      <span className="absolute top-6 left-6 z-10 h-3 w-3 border-t border-l border-line-strong" />
-      <span className="absolute top-6 right-6 z-10 h-3 w-3 border-t border-r border-line-strong" />
-      <span className="absolute bottom-6 left-6 z-10 h-3 w-3 border-b border-l border-line-strong" />
-      <span className="absolute right-6 bottom-6 z-10 h-3 w-3 border-r border-b border-line-strong" />
-      <button
-        onClick={prev}
-        aria-label="Previous screenshot"
-        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 px-2 py-3 font-mono text-xs text-ink/30 transition-colors hover:text-ink"
-      >
-        ←
-      </button>
-      <button
-        onClick={next}
-        aria-label="Next screenshot"
-        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 px-2 py-3 font-mono text-xs text-ink/30 transition-colors hover:text-ink"
-      >
-        →
-      </button>
-      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
-        {screenshots.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            aria-label={`Go to screenshot ${i + 1}`}
-            className={`h-px w-6 transition-colors duration-300 ${i === current ? 'bg-ink' : 'bg-ink/20'}`}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
+/** /work/dynamic-stats and /apps/dynamic-stats: the project page, with the app's full story. */
 export function DynamicStats() {
-  const project = work.find((item) => item.slug === 'dynamic-stats')!
+  const project = work.find((p) => p.slug === 'dynamic-stats')!
 
   return (
-    <div className="pb-[var(--rhythm)]">
-      <div className="px-[var(--gutter)] pt-32 md:pt-40">
-        <Kicker number={project.number} label={project.category} className="mb-8" />
-
-        <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12 md:items-end">
-          <h1 className="col-span-4 font-mono text-display font-medium tracking-tighter text-ink md:col-span-9">
-            <RevealLines lines={[project.title]} />
-          </h1>
-          <Reveal delay={0.2} className="col-span-4 flex flex-col gap-3 md:col-span-3">
-            <Meta items={[project.category, project.year]} />
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase"
-            >
-              Landing Page
-              <span
-                className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                ↗
-              </span>
-            </a>
-          </Reveal>
-        </div>
-
-        <div className="mt-10 grid grid-cols-4 gap-x-[var(--gutter)] md:grid-cols-12">
-          <Reveal delay={0.3} className="col-span-4 md:col-span-6">
-            <p className="font-mono text-xs text-mute">
-              {project.tagline}
-            </p>
-          </Reveal>
-        </div>
-      </div>
-
-      <div className="mt-16 px-[var(--gutter)]">
-        <Reveal y={40}>
-          <ScreenshotSlideshow />
-          <p className="mt-3 font-mono text-xs tracking-[0.04em] text-mute uppercase">
-            Dynamic Stats — live metrics on your Dynamic Island, Lock Screen, and StandBy.
+    <ProjectPage project={project}>
+      <section className="sec">
+        <div className="split items-start">
+          <h2 className="h2">Everywhere you look.</h2>
+          <p className="lead">
+            Your stats don’t stay inside the app. They follow you to the Dynamic Island, Lock Screen and StandBy, all
+            day, automatically.
           </p>
-        </Reveal>
-      </div>
-
-      <div className="mt-16 px-[var(--gutter)] md:mt-24">
-        <Rule className="mb-14" />
-        <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12">
-          <Kicker label="The Product" className="col-span-4 md:col-span-3" />
-          <Reveal className="col-span-4 md:col-span-7 md:col-start-5">
-            <p className="text-balance font-mono text-sm text-mute">
-              {project.description}
-            </p>
-          </Reveal>
         </div>
-      </div>
+        <ol className="mt-[clamp(40px,6vw,88px)] grid gap-x-[var(--g)] gap-y-14 md:grid-cols-3">
+          {surfaces.map((s, i) => (
+            <li key={s.label}>
+              <img src={s.image} alt={`Dynamic Stats on the ${s.label}`} loading="lazy" className="mx-auto block w-[78%]" />
+              <div className="label mt-6 border-b border-black">
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <span className="dim">{s.label}</span>
+              </div>
+              <h3 className="mt-3 text-[clamp(22px,2vw,30px)] leading-[1.15] font-light tracking-[-0.04em]">{s.heading}</h3>
+              <p className="mt-2">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <div className="mt-16 px-[var(--gutter)] md:mt-24">
-        <Rule className="mb-14" />
-        <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-10 md:grid-cols-12">
-          <Kicker label="How It Works" className="col-span-4 md:col-span-3" />
-          <div className="col-span-4 grid grid-cols-1 gap-10 md:col-span-9 md:grid-cols-3 md:gap-8">
-            {project.pillars.map((pillar, i) => (
-              <Reveal key={pillar.title} delay={i * 0.1}>
-                <span className="font-mono text-xs tracking-[0.08em] text-mute uppercase">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-3 font-mono text-sm font-medium text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 font-mono text-xs text-mute">
-                  {pillar.description}
-                </p>
-              </Reveal>
-            ))}
-          </div>
+      <section className="sec">
+        <div className="split items-start">
+          <h2 className="h2">Live Activity.</h2>
+          <p className="lead">The island shows up on its own. Compact when you’re busy, expanded when you need the full picture.</p>
         </div>
-      </div>
+        <ul className="mt-[clamp(40px,6vw,88px)] grid gap-px bg-black p-px md:grid-cols-2">
+          {islands.map((img) => (
+            <li key={img.label} className="flex flex-col justify-between gap-6 bg-black p-[clamp(18px,3vw,40px)] text-white">
+              <span className="small text-[#999]">{img.label}</span>
+              <img src={img.src} alt={`Dynamic Island, ${img.label.toLowerCase()}`} loading="lazy" className="block self-center" style={{ width: img.w }} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <div className="mt-24 px-[var(--gutter)]">
-        <Link
-          to="/work"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase text-mute hover:text-ink"
-        >
-          <span aria-hidden="true">←</span>
-          Back to Work
-        </Link>
-      </div>
-    </div>
+      <section className="sec">
+        <div className="label border-b border-black">
+          <span>Platforms</span>
+          <span className="dim">{platforms.length} and counting</span>
+        </div>
+        <p className="mt-6 text-[clamp(28px,4.2vw,68px)] leading-[1.08] font-light tracking-[-0.05em] text-balance">
+          {platforms.map((p, i) => (
+            <span key={p}>
+              {p}
+              {i < platforms.length - 1 && <span className="dim"> / </span>}
+            </span>
+          ))}
+        </p>
+        <p className="dim mt-6">Connect once and walk away.</p>
+      </section>
+
+      <section className="sec split items-start">
+        <div>
+          <h2 className="h2">Free forever. Pro when you’re ready.</h2>
+          <p className="mt-6 max-w-[40ch]">Start for free. No account required.</p>
+          <a className="btn on mt-8" href={project.url} target="_blank" rel="noreferrer">
+            {project.linkLabel} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="grid gap-10 sm:grid-cols-2">
+          {plans.map((plan) => (
+            <div key={plan.name} className="tk">
+              <div className="dim">
+                <span>Dynamic Stats</span>
+                <span>{plan.name}</span>
+              </div>
+              <hr />
+              {plan.items.map((item) => (
+                <div key={item}>
+                  <span>{item}</span>
+                  <span aria-hidden="true">✓</span>
+                </div>
+              ))}
+              <hr />
+              <div className="t">
+                <span>{plan.name}</span>
+                <span>{plan.total}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </ProjectPage>
   )
 }

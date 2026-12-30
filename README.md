@@ -10,6 +10,11 @@ Personal site — an editorial publication built around one person. Vite + React
 - `src/sections/*` — homepage sections, composed in `src/pages/Home.tsx`.
 - `src/pages/*` — routed pages.
 
+## Pages
+
+- `/` is the static page `public/noah-home.html`, and `/apps/coffee-suite` is `public/apps/coffee-suite/index.html`.
+- Every other route is the React app. The build writes its `index.html` into each route's folder (`dist/work/index.html`, `dist/writing/<slug>/index.html`, …) so the URLs work on any static host. The route list is in `vite.config.ts`; new work and writing entries are added automatically.
+
 ## Develop
 
 ```

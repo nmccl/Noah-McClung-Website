@@ -1,4 +1,5 @@
-import { CoffeeLayout } from './Layout'
+import { LineTitle } from '@/components/lines/LineTitle'
+import { useDocumentTitle } from '@/lib/title'
 
 interface ReleaseEntry {
   version: string
@@ -23,123 +24,47 @@ const releases: ReleaseEntry[] = [
   },
 ]
 
-function TicketCard({ release }: { release: ReleaseEntry }) {
-  return (
-    <div style={{ maxWidth: 480 }}>
-      {/* Printer slot */}
-      <div
-        style={{ height: 20, background: 'var(--ink)', borderRadius: 2, marginBottom: 0 }}
-        aria-hidden="true"
-      />
-      {/* Ticket */}
-      <div
-        style={{
-          background: 'var(--raised)',
-          padding: '20px 24px 0',
-          position: 'relative',
-        }}
-      >
-        {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            marginBottom: 12,
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 11,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color: 'var(--mute)',
-          }}
-        >
-          <span>{release.version}</span>
-          <span>{release.date}</span>
-        </div>
+const KIND = { '+': 'New', '~': 'Changed', '−': 'Removed' } as const
 
-        {/* Dashed rule */}
-        <div style={{ borderTop: '1px dashed var(--mute)', marginBottom: 12 }} />
-
-        {/* Change list */}
-        <div style={{ marginBottom: 12 }}>
-          {release.changes.map((c, i) => (
-            <div
-              key={i}
-              style={{
-                display: 'flex',
-                gap: 12,
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 12,
-                lineHeight: 1.8,
-                color: 'var(--ink)',
-              }}
-            >
-              <span style={{ minWidth: 14, color: 'var(--mute)', flexShrink: 0 }}>
-                {c.type}
-              </span>
-              <span>{c.text}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Zigzag tear */}
-        <div
-          aria-hidden="true"
-          style={{
-            height: 10,
-            backgroundImage: `
-              linear-gradient(135deg, var(--raised) 33%, transparent 33%),
-              linear-gradient(225deg, var(--raised) 33%, transparent 33%)
-            `,
-            backgroundSize: '20px 10px',
-            backgroundRepeat: 'repeat-x',
-            backgroundPosition: '0 0, 10px 0',
-          }}
-        />
-      </div>
-    </div>
-  )
-}
-
+/** Each release printed as a café order ticket, like the one on the Coffee Suite page. */
 export function CoffeeSuiteReleases() {
+  useDocumentTitle('Releases — Coffee Suite')
   return (
-    <CoffeeLayout title="Release Logs — Coffee Suite">
-      <div
-        style={{ maxWidth: 1200, margin: '0 auto', padding: '4rem 24px' }}
-      >
-        <div className="mb-10">
-          <div className="h-0.5 mb-4" style={{ background: 'var(--ink)' }} />
-          <div className="flex flex-col gap-1 mb-8">
-            <h1
-              className="font-sans font-semibold tracking-tight"
-              style={{
-                fontSize: 'clamp(2.5rem, 6vw, 5rem)',
-                lineHeight: 0.96,
-                color: 'var(--ink)',
-                letterSpacing: '-0.025em',
-              }}
-            >
-              Release Logs
-            </h1>
-            <span
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 11,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: 'var(--mute)',
-              }}
-            >
-              Coffee Suite&nbsp;&nbsp;&nbsp;Version History
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-16">
-          {releases.map((r) => (
-            <TicketCard key={r.version} release={r} />
-          ))}
-        </div>
+    <div className="page">
+      <div className="label">
+        <span>Coffee Suite</span>
+        <span className="dim">Latest {releases[0].version}</span>
       </div>
-    </CoffeeLayout>
+      <LineTitle text="Releases" />
+      <p className="lead mt-8 max-w-[40ch]">What changed, version by version.</p>
+
+      <ol className="sec grid gap-[clamp(48px,7vw,96px)]">
+        {releases.map((r) => (
+          <li key={r.version} className="split items-start">
+            <h2 className="big">{r.version.replace(/^V/, '')}</h2>
+            <div className="tk">
+              <div className="dim">
+                <span>Release {r.version}</span>
+                <span>{r.date}</span>
+              </div>
+              <hr />
+              {r.changes.map((c) => (
+                <div key={c.text}>
+                  <span>{c.text}</span>
+                  <span className="dim flex-none" title={KIND[c.type]}>
+                    {c.type}
+                  </span>
+                </div>
+              ))}
+              <hr />
+              <div className="t">
+                <span>Total</span>
+                <span>Free</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }

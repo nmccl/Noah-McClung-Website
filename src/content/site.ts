@@ -13,13 +13,24 @@ export const site = {
 } as const
 
 export type NavItem = {
-  number: string
   label: string
+  note: string
   to: string
+  /** Leaves the React app: the home page and Coffee Suite are static pages. */
+  external?: boolean
 }
 
+/** The full-screen index, matching the one on the home page. */
 export const nav: NavItem[] = [
-  { number: '01', label: 'Work', to: '/work' },
-  { number: '02', label: 'Writing', to: '/writing' },
-  { number: '03', label: 'About', to: '/about' },
+  { label: 'Work', note: 'Apps', to: '/work' },
+  { label: 'Writing', note: 'Notes on building software', to: '/writing' },
+  { label: 'About', note: 'Noah', to: '/about' },
+  { label: 'Contact', note: 'An email away', to: '/#contact', external: true },
+]
+
+export const coffeeNav: NavItem[] = [
+  { label: 'Noah McClung', note: 'Home', to: '/', external: true },
+  { label: 'Releases', note: 'What’s new', to: '/apps/coffee-suite/releases' },
+  { label: 'Privacy', note: 'Nothing collected', to: '/apps/coffee-suite/privacy' },
+  { label: 'Terms', note: 'Terms of use', to: '/apps/coffee-suite/terms' },
 ]

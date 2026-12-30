@@ -1,114 +1,83 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { site } from '@/content/site'
+import type { NavItem } from '@/content/site'
 import { useNav } from '@/lib/nav-context'
-import { cn } from '@/lib/utils'
+import { useScramble } from '@/lib/scramble'
 
-function useClock() {
-  const [now, setNow] = useState(() => new Date())
+/** A nav target: a client-side route, or a full page load for the static pages. */
+export function NavLink({
+  item,
+  className,
+  children,
+  onClick,
+}: {
+  item: Pick<NavItem, 'to' | 'external'>
+  className?: string
+  children: ReactNode
+  onClick?: () => void
+}) {
+  return item.external ? (
+    <a href={item.to} className={className} onClick={onClick}>
+      {children}
+    </a>
+  ) : (
+    <Link to={item.to} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  )
+}
+
+function useLasVegasTime() {
+  const fmt = () =>
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Los_Angeles',
+      hour: 'numeric',
+      minute: '2-digit',
+    }).format(new Date())
+  const [t, setT] = useState(fmt)
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 30_000)
+    const id = setInterval(() => setT(fmt()), 15_000)
     return () => clearInterval(id)
   }, [])
-  return now
+  return t
 }
 
 export function Masthead() {
-  const { isOpen, toggle } = useNav()
+  const { isOpen, toggle, close } = useNav()
   const { pathname } = useLocation()
-  const now = useClock()
-
-  const isCoffeeSuite = pathname.startsWith('/apps/coffee-suite')
-  const isDynamicStats = pathname.startsWith('/apps/dynamic-stats')
-  const isAppPage = isCoffeeSuite || isDynamicStats
-
-  const appName = isCoffeeSuite ? 'Coffee Suite' : 'Dynamic Stats'
-  const appRoot = isCoffeeSuite ? '/apps/coffee-suite' : '/apps/dynamic-stats'
-
-  const date = now
-    .toLocaleDateString('en-US', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    })
-    .replaceAll('/', '.')
+  const time = useLasVegasTime()
+  const label = useScramble(isOpen ? 'Close' : 'Index')
+  const coffee = pathname.startsWith('/apps/coffee-suite')
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        isOpen
-          ? 'text-paper'
-          : 'bg-paper text-ink',
-      )}
-    >
-      <div className="flex items-center justify-between px-[var(--gutter)] py-4 md:py-5">
-        {/* Left */}
-        {isAppPage ? (
-          isCoffeeSuite ? (
-            <a href={appRoot} className="font-mono text-micro tracking-[0.12em] uppercase">
-              {appName}
-            </a>
-          ) : (
-            <Link to={appRoot} className="font-mono text-micro tracking-[0.12em] uppercase">
-              {appName}
-            </Link>
-          )
-        ) : (
-          <a
-            href="/"
-            onClick={() => isOpen && toggle()}
-            className="font-mono text-micro tracking-[0.12em] uppercase"
-          >
-            Noah McClung
-          </a>
-        )}
-
-        {/* Center */}
-        {isAppPage ? (
-          <a
-            href="/"
-            className="font-mono text-micro tracking-[0.12em] uppercase"
-          >
-            N.M
-          </a>
-        ) : (
-          <div
-            className={cn(
-              'hidden items-center gap-6 font-mono text-micro tracking-[0.1em] uppercase md:flex',
-              isOpen ? 'text-mute-on-ink' : 'text-mute',
-            )}
-          >
-            <span>{site.location}</span>
-            <span>{date}</span>
-          </div>
-        )}
-
-        {/* Right — Index toggle (always present) */}
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          className="group flex items-center gap-2.5 font-mono text-micro tracking-[0.12em] uppercase"
-        >
-          <span>{isOpen ? 'Close' : 'Index'}</span>
-          <span className="relative flex h-2.5 w-4 flex-col justify-between">
-            <span
-              className={cn(
-                'h-px w-full transition-transform duration-300',
-                isOpen ? 'translate-y-[4.5px] rotate-45 bg-paper' : 'bg-ink',
-              )}
-            />
-            <span
-              className={cn(
-                'h-px w-full transition-transform duration-300',
-                isOpen ? '-rotate-45 -translate-y-[4.5px] bg-paper' : 'bg-ink',
-              )}
-            />
-          </span>
-        </button>
-      </div>
+    // difference blend: white type reads black on paper and white over the index
+    <header className="fixed inset-x-0 top-0 z-50 grid grid-cols-2 items-center px-[var(--g)] py-3 text-[13px] text-white mix-blend-difference md:grid-cols-[1fr_auto_1fr]">
+      <a
+        href={coffee ? '/apps/coffee-suite' : '/'}
+        onClick={close}
+        className="justify-self-start py-2.5 no-underline"
+      >
+        {coffee ? 'Coffee Suite' : 'Noah McClung'}
+      </a>
+      <span className="hidden text-[#999] md:block">Las Vegas, NV&nbsp;&nbsp;{time}</span>
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={isOpen}
+        aria-controls="index"
+        className="flex min-h-11 cursor-pointer items-center gap-3 justify-self-end border-0 bg-transparent py-2.5 font-[inherit] text-inherit"
+      >
+        <span>{label}</span>
+        <i
+          aria-hidden="true"
+          className="block w-[22px] border-x-0 border-solid border-white transition-[height] duration-300"
+          style={
+            isOpen
+              ? { height: 1.5, borderTopWidth: 1.5, borderBottomWidth: 0 }
+              : { height: 9, borderTopWidth: 1.5, borderBottomWidth: 1.5 }
+          }
+        />
+      </button>
     </header>
   )
 }

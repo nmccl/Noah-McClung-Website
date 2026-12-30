@@ -7,6 +7,12 @@ export type WorkItem = {
   description: string
   year: number
   url: string
+  /** What the outbound link is called on the project page. */
+  linkLabel: string
+  /** Set when the project has its own page outside /work, e.g. a static app site. */
+  href?: string
+  /** Shown on the project page: tall phone screens, wide screenshots, or a single icon. */
+  gallery: { kind: 'phone' | 'wide' | 'icon'; images: { src: string; alt: string }[] }
   pillars: { title: string; description: string }[]
 }
 
@@ -14,6 +20,14 @@ export const work: WorkItem[] = [
   {
     number: '01',
     slug: 'dynamic-stats',
+    linkLabel: 'Landing page',
+    gallery: {
+      kind: 'phone',
+      images: [1, 2, 3, 4, 5].map((n) => ({
+        src: `/images/dynamic-stats/screenshot-${n}.png`,
+        alt: `Dynamic Stats screen ${n}`,
+      })),
+    },
     category: 'iOS',
     title: 'Dynamic Stats',
     tagline: 'Analytics, right in your Island.',
@@ -41,7 +55,34 @@ export const work: WorkItem[] = [
   },
   {
     number: '02',
+    slug: 'coffee-suite',
+    category: 'iOS',
+    title: 'Coffee Suite',
+    tagline: 'Brewed to order.',
+    url: 'https://apps.apple.com/app/id_COFFEE_SUITE_APP_ID',
+    linkLabel: 'App Store',
+    href: '/apps/coffee-suite',
+    gallery: { kind: 'icon', images: [] },
+    description:
+      'Coffee Suite picks your drink, shows you exactly what is in the cup, and walks you through making it. Seventeen classic drinks, five brew methods, a café journal and a bean log. No account, no ads, no tracking.',
+    year: 2026,
+    pillars: [
+      { title: 'Today', description: 'A drink printed every morning, as a café ticket.' },
+      { title: 'Menu', description: 'Seventeen drinks, each with a recipe that fills layer by layer.' },
+      { title: 'Brew', description: 'Pour over, French press, AeroPress, moka pot, espresso.' },
+    ],
+  },
+  {
+    number: '03',
     slug: 'preflight',
+    linkLabel: 'pre-flight.info',
+    gallery: {
+      kind: 'wide',
+      images: [1, 2, 3, 4, 5].map((n) => ({
+        src: `/images/preflight/screenshot-${n}.jpg`,
+        alt: `PreFlight screenshot ${n}`,
+      })),
+    },
     category: 'Software',
     title: 'PreFlight',
     tagline: 'Know before you submit.',
@@ -68,8 +109,10 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    number: '03',
+    number: '04',
     slug: 'onefocus',
+    linkLabel: 'onefocus.info',
+    gallery: { kind: 'icon', images: [{ src: '/images/onefocus/icon.png', alt: 'OneFocus app icon' }] },
     category: 'iOS · macOS',
     title: 'OneFocus',
     tagline: 'A cleaner way to get things done.',
@@ -96,8 +139,10 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     slug: 'haze',
+    linkLabel: 'hazeos.info',
+    gallery: { kind: 'icon', images: [{ src: '/images/haze/icon.png', alt: 'Haze app icon' }] },
     category: 'iOS',
     title: 'Haze',
     tagline: 'Immersive Weather',
@@ -124,8 +169,18 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    number: '05',
+    number: '06',
     slug: 'pomodorofocus',
+    linkLabel: 'Open the timer',
+    gallery: {
+      kind: 'wide',
+      images: [
+        {
+          src: '/images/Pomodoro/screenshot.png',
+          alt: 'PomodoroFocus, a browser-based Pomodoro timer with ambient music and task tracking',
+        },
+      ],
+    },
     category: 'Web',
     title: 'PomodoroFocus',
     tagline: 'Stay in the zone.',

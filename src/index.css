@@ -1,166 +1,285 @@
 @import "tailwindcss";
 
-@import "@fontsource-variable/archivo";
-@import "@fontsource-variable/archivo/wght-italic.css";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/fraunces/wght-italic.css";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
+/* ─────────────────────────────────────────────────────────────────────────
+   Design system shared with the static home page (public/noah-home.html)
+   and Coffee Suite (public/apps/coffee-suite/index.html): white paper,
+   black ink, one monospace face, light oversized headings, square buttons,
+   and figures drawn in thin horizontal lines.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: block;
+}
 
 @theme {
-  /* ---- color ---- */
+  --font-sans: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-serif: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
   --color-paper: #ffffff;
-  --color-ink: #0d0d0c;
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-line: #0d0d0c1a;
-  --color-line-strong: #0d0d0c40;
-  --color-mute: #6f6e69;
-  --color-mute-on-ink: #a3a29c;
-
-  /* ---- type ---- */
-  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
-
-  --text-micro: 0.6875rem;
-  --text-micro--line-height: 1.4;
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.45;
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.5;
-  --text-base: 1.0625rem;
-  --text-base--line-height: 1.6;
-  --text-md: 1.25rem;
-  --text-md--line-height: 1.5;
-  --text-lg: 1.625rem;
-  --text-lg--line-height: 1.35;
-
-  --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  --text-xl--line-height: 1.1;
-  --text-2xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
-  --text-2xl--line-height: 1.04;
-  --text-3xl: clamp(3rem, 1.8rem + 5vw, 5.75rem);
-  --text-3xl--line-height: 0.98;
-  --text-display: clamp(3.75rem, 1.2rem + 10vw, 8.5rem);
-  --text-display--line-height: 0.94;
-  --text-display-xl: clamp(4.5rem, -0.6rem + 17vw, 13.5rem);
-  --text-display-xl--line-height: 0.86;
-
-  /* ---- layout ---- */
-  --gutter: clamp(1.25rem, 1rem + 2vw, 2.75rem);
-  --rhythm: clamp(6rem, 3rem + 10vw, 13rem);
-  --rhythm-sm: clamp(3rem, 1.5rem + 4vw, 6rem);
-
-  --animate-marquee: marquee 28s linear infinite;
-  --animate-scrollcue: scrollcue 1.8s ease-in-out infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0%);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @keyframes scrollcue {
-    0%,
-    100% {
-      transform: scaleY(1);
-      opacity: 0.5;
-    }
-    50% {
-      transform: scaleY(0.4);
-      opacity: 1;
-    }
-  }
+  --color-ink: #000000;
+  --color-mute: #999999;
+  --color-line: #0000001a;
 }
 
 @layer base {
+  :root {
+    --g: clamp(18px, 3.4vw, 56px);
+    --dim: #999;
+  }
+
   * {
-    border-color: var(--color-line);
+    box-sizing: border-box;
+    min-width: 0;
   }
 
   html {
-    background: var(--color-paper);
+    background: #fff;
     color-scheme: light;
   }
 
   body {
-    background-color: var(--color-white );
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-feature-settings: "ss01" 1, "cv01" 1;
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font: 400 15px/1.6 "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  ::selection {
-    background: var(--color-ink);
-    color: var(--color-paper);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
   }
 
   a {
     color: inherit;
   }
-}
 
-@utility text-balance {
-  text-wrap: balance;
-}
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
 
-/* ── Coffee Suite ─────────────────────────────────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
 
-.cs-page {
-  --ink: #000000;
-  --paper: #FFFFFF;
-  --raised: #FAFAFA;
-  --mute: #6F6E69;
-  --line: rgba(0, 0, 0, 0.1);
-  color-scheme: light dark;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-@media (prefers-color-scheme: dark) {
-  .cs-page {
-    --ink: #FFFFFF;
-    --paper: #000000;
-    --raised: #141414;
-    --mute: #A3A29C;
-    --line: rgba(255, 255, 255, 0.1);
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 
-@keyframes cs-tear {
-  0%   { transform-origin: 8% 4%; transform: rotate(0deg) translateY(0); opacity: 1; }
-  100% { transform-origin: 8% 4%; transform: rotate(9deg) translateY(96px); opacity: 0; }
-}
-
-@keyframes cs-print {
-  from { transform: translateY(-32px); opacity: 0; }
-  to   { transform: translateY(0);     opacity: 1; }
-}
-
-@keyframes cs-ring-fill {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
-}
-
 @layer components {
-  .drop-cap {
-    float: left;
-    font-family: var(--font-serif);
-    font-size: 3.6em;
-    line-height: 0.78;
+  /* ── type ── */
+  .big {
+    font-weight: 300;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    text-wrap: balance;
+    font-size: clamp(46px, 8.2vw, 150px);
+    margin-left: -0.05em;
+  }
+  .h2 {
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-wrap: balance;
+    font-size: clamp(34px, 4.6vw, 76px);
+    margin-left: -0.04em;
+  }
+  .lead {
+    font-size: clamp(17px, 1.55vw, 24px);
+    line-height: 1.45;
+  }
+  .dim {
+    color: var(--dim);
+  }
+  .small {
+    font-size: 13px;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* ── page frame ── */
+  .page {
+    padding: 88px var(--g) 0;
+    min-height: 100svh;
+  }
+  .sec {
+    margin-top: clamp(72px, 12vw, 180px);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px var(--g);
+    align-items: end;
+  }
+  .label {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+    padding-bottom: 14px;
+    margin-bottom: 0;
+  }
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px;
+    font: inherit;
+    font-weight: 500;
+    color: #000;
+    background: none;
+    border: 1px solid #000;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 0;
+  }
+  .btn.on,
+  .btn:hover {
+    background: #000;
+    color: #fff;
+  }
+  .btn.on:hover {
+    background: none;
+    color: #000;
+  }
+
+  /* ── list rows, the index's big light type reused for archives ── */
+  .rows {
+    border-top: 1px solid #000;
+  }
+  .rows > li {
+    border-bottom: 1px solid #000;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 3.5ch minmax(0, 1fr) auto;
+    gap: 6px 20px;
+    align-items: baseline;
+    padding: 22px 0 24px;
+    text-decoration: none;
+  }
+  .row b {
+    font-weight: 300;
+    font-size: clamp(30px, 4.4vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+    transition: font-weight 0.2s;
+  }
+  .row:hover b,
+  .row:focus-visible b {
+    font-weight: 700;
+  }
+  .row p {
+    grid-column: 2 / 4;
+    margin: 0;
+    max-width: 60ch;
+  }
+  .row > span:last-of-type {
+    text-align: right;
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: 3ch minmax(0, 1fr);
+    }
+    .row > span:last-of-type {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+
+  /* ── numbered sections: legal pages, pillars ── */
+  .clauses li {
+    display: grid;
+    grid-template-columns: 3.5ch minmax(0, 22ch) minmax(0, 60ch);
+    gap: 8px var(--g);
+    padding: 20px 0 22px;
+    border-top: 1px solid #000;
+  }
+  .clauses h2,
+  .clauses h3 {
+    font: inherit;
     font-weight: 600;
-    padding-right: 0.09em;
-    padding-top: 0.06em;
+    margin: 0;
+  }
+  .clauses p {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .clauses li {
+      grid-template-columns: 3ch minmax(0, 1fr);
+    }
+    .clauses p {
+      grid-column: 2;
+    }
+  }
+
+  /* ── long-form reading ── */
+  .prose {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .prose p {
+    margin: 0 0 1.4em;
+  }
+  .prose h2 {
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    font-size: clamp(26px, 2.6vw, 40px);
+    margin: 2.2em 0 0.7em;
+  }
+  .prose blockquote {
+    margin: 1.6em 0 1.8em;
+    padding: 0;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    font-size: clamp(24px, 2.8vw, 44px);
+  }
+  .prose strong {
+    font-weight: 700;
+  }
+
+  /* ── café ticket (Coffee Suite releases) ── */
+  .tk {
+    border-top: 10px solid #000;
+    padding: 20px 0 0;
+    max-width: 520px;
+  }
+  .tk div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 0;
+  }
+  .tk hr {
+    border: 0;
+    border-top: 1px dashed var(--dim);
+    margin: 10px 0;
+  }
+  .tk .t {
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: -0.04em;
   }
 }

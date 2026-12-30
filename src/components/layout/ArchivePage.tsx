@@ -1,76 +1,46 @@
 import type { ReactNode } from 'react'
-import { Kicker } from '@/components/editorial/Kicker'
-import { Rule } from '@/components/editorial/Rule'
-import { Reveal, RevealLines } from '@/components/editorial/Reveal'
+import { LineTitle } from '@/components/lines/LineTitle'
+import { useDocumentTitle } from '@/lib/title'
 
+/** A drawn title, a line of description, then the archive's rows (or a note that it is empty). */
 export function ArchivePage<T>({
-  number,
-  label,
   title,
   description,
   items,
   renderItem,
   emptyMessage,
-  placeholder,
   externalCta,
 }: {
-  number: string
-  label: string
   title: string
   description: string
   items: T[]
   renderItem: (item: T, index: number) => ReactNode
   emptyMessage: string
-  placeholder?: ReactNode
   externalCta?: { label: string; href: string }
 }) {
+  useDocumentTitle(`${title} — Noah McClung`)
   return (
-    <div className="min-h-[100svh] px-[var(--gutter)] pt-32 pb-[var(--rhythm)] md:pt-40">
-      <Kicker number={number} label={label} className="mb-8" />
-
-      <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12 md:items-end">
-        <h1 className="col-span-4 font-mono text-3xl font-medium tracking-tighter text-ink md:col-span-8">
-          <RevealLines lines={[title]} />
-        </h1>
-        <Reveal delay={0.15} className="col-span-4 md:col-span-4">
-          <p className="font-mono text-sm leading-relaxed text-mute">
-            {description}
-          </p>
-          {externalCta && (
-            <a
-              href={externalCta.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase"
-            >
-              {externalCta.label}
-              <span aria-hidden="true">→</span>
-            </a>
-          )}
-        </Reveal>
+    <div className="page">
+      <div className="label">
+        <span>{title}</span>
+        <span className="dim">
+          {items.length} {items.length === 1 ? 'entry' : 'entries'}
+        </span>
       </div>
-
-      <Rule className="mt-14 mb-14" />
-
+      <LineTitle text={title} />
+      <div className="split mt-8">
+        <p className="lead max-w-[36ch]">{description}</p>
+        {externalCta && (
+          <a className="btn on md:justify-self-end" href={externalCta.href} target="_blank" rel="noreferrer">
+            {externalCta.label} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
       {items.length === 0 ? (
-        placeholder ?? (
-          <Reveal>
-            <p className="font-mono text-sm tracking-[0.02em] text-mute">{emptyMessage}</p>
-          </Reveal>
-        )
+        <p className="sec dim">{emptyMessage}</p>
       ) : (
-        <ul className="flex flex-col">{items.map((item, i) => renderItem(item, i))}</ul>
+        <ul className="rows sec">{items.map(renderItem)}</ul>
       )}
-
-      <div className="mt-24">
-        <a
-          href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase text-mute hover:text-ink"
-        >
-          <span aria-hidden="true">←</span>
-          Back home
-        </a>
-      </div>
     </div>
   )
 }
