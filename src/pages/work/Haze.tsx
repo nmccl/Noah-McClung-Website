@@ -14,7 +14,7 @@ export function Haze() {
         <Kicker number={project.number} label={project.category} className="mb-8" />
 
         <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12 md:items-end">
-          <h1 className="col-span-4 font-sans text-display font-medium tracking-tight text-ink md:col-span-9">
+          <h1 className="col-span-4 font-mono text-display font-medium tracking-tighter text-ink md:col-span-9">
             <RevealLines lines={[project.title]} />
           </h1>
           <Reveal delay={0.2} className="col-span-4 flex flex-col gap-3 md:col-span-3">
@@ -52,7 +52,7 @@ export function Haze() {
 
         <div className="mt-10 grid grid-cols-4 gap-x-[var(--gutter)] md:grid-cols-12">
           <Reveal delay={0.3} className="col-span-4 md:col-span-6">
-            <p className="font-serif text-lg leading-[1.4] text-ink italic">
+            <p className="font-mono text-xs text-mute">
               {project.tagline}
             </p>
           </Reveal>
@@ -83,7 +83,7 @@ export function Haze() {
         <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12">
           <Kicker label="The Product" className="col-span-4 md:col-span-3" />
           <Reveal className="col-span-4 md:col-span-7 md:col-start-5">
-            <p className="text-balance font-sans text-xl leading-[1.25] tracking-tight text-ink">
+            <p className="text-balance font-mono text-sm text-mute">
               {project.description}
             </p>
           </Reveal>
@@ -100,10 +100,10 @@ export function Haze() {
                 <span className="font-mono text-xs tracking-[0.08em] text-mute uppercase">
                   0{i + 1}
                 </span>
-                <h3 className="mt-3 font-sans text-lg font-medium tracking-tight text-ink">
+                <h3 className="mt-3 font-mono text-sm font-medium text-ink">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 font-sans text-sm leading-[1.6] text-ink/70">
+                <p className="mt-2 font-mono text-xs text-mute">
                   {pillar.description}
                 </p>
               </Reveal>

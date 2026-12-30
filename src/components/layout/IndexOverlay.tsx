@@ -16,7 +16,7 @@ const CS_NAV = [
 
 const DS_NAV = [
   { number: '01', label: 'Dynamic Stats', to: '/apps/dynamic-stats' },
-  { number: '02', label: 'Noah McClung', to: '/' },
+  { number: '02', label: 'Noah McClung', to: '/', fullLoad: true },
 ]
 
 export function IndexOverlay() {

@@ -37,12 +37,12 @@ export function ArticlePage({
       <div className="px-[var(--gutter)] pt-32 md:pt-40">
         <Kicker number={number} label={label} className="mb-8" />
 
-        <h1 className="max-w-4xl font-sans text-3xl leading-[var(--text-3xl--line-height)] font-medium tracking-tight text-ink">
+        <h1 className="max-w-4xl font-mono text-3xl font-medium tracking-tighter text-ink">
           <RevealLines lines={[title]} />
         </h1>
 
         <Reveal delay={0.15} className="mt-6 max-w-2xl">
-          <p className="font-serif text-lg leading-[1.4] text-ink/80 italic">{dek}</p>
+          <p className="font-mono text-sm text-mute">{dek}</p>
         </Reveal>
 
         <Reveal delay={0.25}>

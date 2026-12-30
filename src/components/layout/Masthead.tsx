@@ -39,7 +39,7 @@ export function Masthead() {
         'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
         isOpen
           ? 'text-paper'
-          : 'border-b border-line/60 bg-paper/85 text-ink backdrop-blur-md',
+          : 'bg-paper text-ink',
       )}
     >
       <div className="flex items-center justify-between px-[var(--gutter)] py-4 md:py-5">
@@ -55,23 +55,23 @@ export function Masthead() {
             </Link>
           )
         ) : (
-          <Link
-            to="/"
+          <a
+            href="/"
             onClick={() => isOpen && toggle()}
             className="font-mono text-micro tracking-[0.12em] uppercase"
           >
             Noah McClung
-          </Link>
+          </a>
         )}
 
         {/* Center */}
         {isAppPage ? (
-          <Link
-            to="/"
+          <a
+            href="/"
             className="font-mono text-micro tracking-[0.12em] uppercase"
           >
             N.M
-          </Link>
+          </a>
         ) : (
           <div
             className={cn(

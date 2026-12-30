@@ -16,7 +16,7 @@ export function Writing() {
         <li key={article.slug} className="group border-t border-line py-8 last:border-b">
           <Link to={`/writing/${article.slug}`} className="block">
             <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
-              <span className="font-sans text-2xl font-medium tracking-tight text-ink transition-transform duration-300 ease-out group-hover:translate-x-2">
+              <span className="font-mono text-2xl font-medium tracking-tighter text-ink transition-transform duration-300 ease-out group-hover:translate-x-2">
                 {article.title}
               </span>
               <Meta
@@ -31,7 +31,7 @@ export function Writing() {
                 className="shrink-0"
               />
             </div>
-            <p className="mt-2 max-w-2xl font-serif text-base text-ink/70 italic">{article.dek}</p>
+            <p className="mt-2 max-w-2xl font-mono text-xs text-mute">{article.dek}</p>
           </Link>
         </li>
       )}

@@ -30,11 +30,11 @@ export function ArchivePage<T>({
       <Kicker number={number} label={label} className="mb-8" />
 
       <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12 md:items-end">
-        <h1 className="col-span-4 font-sans text-3xl font-medium tracking-tight text-ink md:col-span-8">
+        <h1 className="col-span-4 font-mono text-3xl font-medium tracking-tighter text-ink md:col-span-8">
           <RevealLines lines={[title]} />
         </h1>
         <Reveal delay={0.15} className="col-span-4 md:col-span-4">
-          <p className="font-sans text-base leading-[1.6] text-ink/70">
+          <p className="font-mono text-sm leading-relaxed text-mute">
             {description}
           </p>
           {externalCta && (
@@ -64,13 +64,13 @@ export function ArchivePage<T>({
       )}
 
       <div className="mt-24">
-        <Link
-          to="/"
+        <a
+          href="/"
           className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase text-mute hover:text-ink"
         >
           <span aria-hidden="true">←</span>
           Back home
-        </Link>
+        </a>
       </div>
     </div>
   )

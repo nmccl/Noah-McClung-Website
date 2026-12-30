@@ -1,37 +1,60 @@
-import { Link } from 'react-router-dom'
-import { Kicker } from '@/components/editorial/Kicker'
 import { Rule } from '@/components/editorial/Rule'
 import { Reveal } from '@/components/editorial/Reveal'
 import { work } from '@/content/work'
 
 export function NowWorkingOn() {
   const featured = work[0]
+  const href = `/apps/${featured.slug}`
 
   return (
-    <section className="px-[var(--gutter)] py-[var(--rhythm-sm)]">
-      <Rule className="mb-8" />
+    <section className="px-[var(--gutter)] pb-[var(--rhythm-sm)]">
+      <Rule />
+      <Reveal y={0} amount={0.15}>
+        <a href={href} className="group block relative py-14 md:py-20">
 
-      <Reveal y={32}>
-        <Link to={`/work/${featured.slug}`} className="group block">
-          <div className="relative aspect-[21/9] w-full overflow-hidden border border-line md:aspect-[21/6]">
-            <div className="absolute inset-0 flex items-center justify-center bg-paper">
-              <span className="font-sans text-[clamp(3rem,12vw,9rem)] leading-none font-semibold tracking-tighter text-ink/[0.07] transition-colors duration-500 group-hover:text-ink/[0.12]">
-                {featured.title.toUpperCase()}
-              </span>
-            </div>
-
-            <span className="absolute top-4 left-4 h-3 w-3 border-t border-l border-line-strong md:top-6 md:left-6" />
-            <span className="absolute top-4 right-4 h-3 w-3 border-t border-r border-line-strong md:top-6 md:right-6" />
-            <span className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-line-strong md:bottom-6 md:left-6" />
-            <span className="absolute right-4 bottom-4 h-3 w-3 border-r border-b border-line-strong md:right-6 md:bottom-6" />
-
-            <Kicker label="Now working on" className="absolute top-8 left-8 md:top-10 md:left-10" />
-
-            <span className="absolute inset-x-0 bottom-8 flex translate-y-2 justify-center font-mono text-xs tracking-[0.08em] text-ink uppercase opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              View project →
+          {/* Live status dot + label */}
+          <div className="mb-10 md:mb-16 flex items-center gap-3">
+            <span className="relative flex h-1.5 w-1.5 shrink-0">
+              <span className="animate-ping absolute inset-0 rounded-full bg-ink opacity-30" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-ink" />
+            </span>
+            <span className="font-mono text-xs tracking-[0.12em] text-mute uppercase">
+              Now working on
             </span>
           </div>
-        </Link>
+
+          {/* App name — big display mono, two lines */}
+          <h2
+            className="font-mono font-medium tracking-tighter text-ink leading-[0.88] transition-opacity duration-500 group-hover:opacity-70"
+            style={{ fontSize: 'clamp(3.5rem, 10vw, 11rem)' }}
+          >
+            {featured.title.split(' ').map((word, i) => (
+              <span key={i} className="block">{word}</span>
+            ))}
+          </h2>
+
+          {/* Footer row */}
+          <div className="mt-10 md:mt-16 flex items-end justify-between gap-6 border-t border-line pt-6">
+            <div className="flex flex-col gap-1">
+              <p className="font-mono text-xs tracking-[0.1em] text-mute uppercase">
+                {featured.category} · {featured.year}
+              </p>
+              <p className="font-mono text-xs tracking-[0.06em] text-ink/50">
+                {featured.tagline}
+              </p>
+            </div>
+            <span className="shrink-0 font-mono text-xs tracking-[0.08em] uppercase text-mute translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+              View app →
+            </span>
+          </div>
+
+          {/* Corner marks */}
+          <span className="absolute top-6 left-0 h-4 w-4 border-t border-l border-line-strong" />
+          <span className="absolute top-6 right-0 h-4 w-4 border-t border-r border-line-strong" />
+          <span className="absolute bottom-6 left-0 h-4 w-4 border-b border-l border-line-strong" />
+          <span className="absolute bottom-6 right-0 h-4 w-4 border-b border-r border-line-strong" />
+
+        </a>
       </Reveal>
     </section>
   )

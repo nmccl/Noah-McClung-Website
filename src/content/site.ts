@@ -21,7 +21,5 @@ export type NavItem = {
 export const nav: NavItem[] = [
   { number: '01', label: 'Work', to: '/work' },
   { number: '02', label: 'Writing', to: '/writing' },
-  { number: '03', label: 'Visuals', to: '/visuals' },
-  { number: '04', label: 'Watch', to: '/watch' },
-  { number: '05', label: 'About', to: '/about' },
+  { number: '03', label: 'About', to: '/about' },
 ]

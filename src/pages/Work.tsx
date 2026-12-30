@@ -13,11 +13,11 @@ export function Work() {
       <Kicker number="01" label="Work" className="mb-8" />
 
       <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12 md:items-end">
-        <h1 className="col-span-4 font-sans text-3xl font-medium tracking-tight text-ink md:col-span-8">
+        <h1 className="col-span-4 font-mono text-3xl font-medium tracking-tighter text-ink md:col-span-8">
           <RevealLines lines={['Work']} />
         </h1>
         <Reveal delay={0.15} className="col-span-4 md:col-span-4">
-          <p className="font-sans text-base leading-[1.6] text-ink/70">
+          <p className="font-mono text-sm text-mute">
             Software, built independently.
           </p>
         </Reveal>
@@ -30,16 +30,16 @@ export function Work() {
         <Link to={`/work/${featured.slug}`} className="group block">
           <div className="grid grid-cols-4 gap-x-[var(--gutter)] gap-y-8 md:grid-cols-12">
             <Reveal className="col-span-4 md:col-span-8" y={28}>
-              <h2 className="font-sans text-display font-medium tracking-tight text-ink transition-transform duration-500 ease-out group-hover:translate-x-2">
+              <h2 className="font-mono text-display font-medium tracking-tighter text-ink transition-transform duration-500 ease-out group-hover:translate-x-2">
                 {featured.title}
               </h2>
             </Reveal>
             <div className="col-span-4 flex flex-col justify-between gap-8 md:col-span-4">
               <Reveal delay={0.1}>
-                <p className="font-serif text-md leading-[1.35] text-ink/75 italic">
+                <p className="font-mono text-xs text-mute">
                   {featured.tagline}
                 </p>
-                <p className="mt-4 font-sans text-base leading-[1.6] text-ink/70">
+                <p className="mt-4 font-mono text-sm text-mute">
                   {featured.description}
                 </p>
               </Reveal>
@@ -74,12 +74,12 @@ export function Work() {
             <li key={item.slug} className="border-t border-line py-8 last:border-b">
               <Link to={`/work/${item.slug}`} className="group block">
                 <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
-                  <span className="font-sans text-2xl font-medium tracking-tight text-ink transition-transform duration-300 ease-out group-hover:translate-x-2">
+                  <span className="font-mono text-2xl font-medium tracking-tighter text-ink transition-transform duration-300 ease-out group-hover:translate-x-2">
                     {item.title}
                   </span>
                   <Meta items={[item.category, item.year]} className="shrink-0" />
                 </div>
-                <p className="mt-2 max-w-2xl font-serif text-base text-ink/70 italic">
+                <p className="mt-2 max-w-2xl font-mono text-xs text-mute">
                   {item.tagline}
                 </p>
               </Link>
@@ -89,13 +89,13 @@ export function Work() {
       )}
 
       <div className="mt-24">
-        <Link
-          to="/"
+        <a
+          href="/"
           className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase text-mute hover:text-ink"
         >
           <span aria-hidden="true">←</span>
           Back home
-        </Link>
+        </a>
       </div>
     </div>
   )
