@@ -115,6 +115,44 @@
   text-wrap: balance;
 }
 
+/* ── Coffee Suite ─────────────────────────────────────────────────────────── */
+
+.cs-page {
+  --ink: #000000;
+  --paper: #FFFFFF;
+  --raised: #FAFAFA;
+  --mute: #6F6E69;
+  --line: rgba(0, 0, 0, 0.1);
+  color-scheme: light dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cs-page {
+    --ink: #FFFFFF;
+    --paper: #000000;
+    --raised: #141414;
+    --mute: #A3A29C;
+    --line: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes cs-tear {
+  0%   { transform-origin: 8% 4%; transform: rotate(0deg) translateY(0); opacity: 1; }
+  100% { transform-origin: 8% 4%; transform: rotate(9deg) translateY(96px); opacity: 0; }
+}
+
+@keyframes cs-print {
+  from { transform: translateY(-32px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes cs-ring-fill {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
 @layer components {
   .drop-cap {
     float: left;

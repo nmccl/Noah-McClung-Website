@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { site } from '@/content/site'
 import { useNav } from '@/lib/nav-context'
 import { cn } from '@/lib/utils'
@@ -15,7 +15,15 @@ function useClock() {
 
 export function Masthead() {
   const { isOpen, toggle } = useNav()
+  const { pathname } = useLocation()
   const now = useClock()
+
+  const isCoffeeSuite = pathname.startsWith('/apps/coffee-suite')
+  const isDynamicStats = pathname.startsWith('/apps/dynamic-stats')
+  const isAppPage = isCoffeeSuite || isDynamicStats
+
+  const appName = isCoffeeSuite ? 'Coffee Suite' : 'Dynamic Stats'
+  const appRoot = isCoffeeSuite ? '/apps/coffee-suite' : '/apps/dynamic-stats'
 
   const date = now
     .toLocaleDateString('en-US', {
@@ -35,24 +43,45 @@ export function Masthead() {
       )}
     >
       <div className="flex items-center justify-between px-[var(--gutter)] py-4 md:py-5">
-        <Link
-          to="/"
-          onClick={() => isOpen && toggle()}
-          className="font-mono text-micro tracking-[0.12em] uppercase"
-        >
-          Noah McClung
-        </Link>
+        {/* Left */}
+        {isAppPage ? (
+          <Link
+            to={appRoot}
+            className="font-mono text-micro tracking-[0.12em] uppercase"
+          >
+            {appName}
+          </Link>
+        ) : (
+          <Link
+            to="/"
+            onClick={() => isOpen && toggle()}
+            className="font-mono text-micro tracking-[0.12em] uppercase"
+          >
+            Noah McClung
+          </Link>
+        )}
 
-        <div
-          className={cn(
-            'hidden items-center gap-6 font-mono text-micro tracking-[0.1em] uppercase md:flex',
-            isOpen ? 'text-mute-on-ink' : 'text-mute',
-          )}
-        >
-          <span>{site.location}</span>
-          <span>{date}</span>
-        </div>
+        {/* Center */}
+        {isAppPage ? (
+          <Link
+            to="/"
+            className="font-mono text-micro tracking-[0.12em] uppercase"
+          >
+            N.M
+          </Link>
+        ) : (
+          <div
+            className={cn(
+              'hidden items-center gap-6 font-mono text-micro tracking-[0.1em] uppercase md:flex',
+              isOpen ? 'text-mute-on-ink' : 'text-mute',
+            )}
+          >
+            <span>{site.location}</span>
+            <span>{date}</span>
+          </div>
+        )}
 
+        {/* Right — Index toggle (always present) */}
         <button
           type="button"
           onClick={toggle}

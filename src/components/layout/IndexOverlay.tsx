@@ -6,9 +6,29 @@ import { useNav } from '@/lib/nav-context'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+const CS_NAV = [
+  { number: '01', label: 'Home', to: '/apps/coffee-suite' },
+  { number: '02', label: 'Releases', to: '/apps/coffee-suite/releases' },
+  { number: '03', label: 'Privacy', to: '/apps/coffee-suite/privacy' },
+  { number: '04', label: 'Terms', to: '/apps/coffee-suite/terms' },
+  { number: '05', label: 'Support', to: '/contact' },
+]
+
+const DS_NAV = [
+  { number: '01', label: 'Dynamic Stats', to: '/apps/dynamic-stats' },
+  { number: '02', label: 'Noah McClung', to: '/' },
+]
+
 export function IndexOverlay() {
   const { isOpen, close } = useNav()
   const location = useLocation()
+
+  const isCoffeeSuite = location.pathname.startsWith('/apps/coffee-suite')
+  const isDynamicStats = location.pathname.startsWith('/apps/dynamic-stats')
+  const isAppPage = isCoffeeSuite || isDynamicStats
+
+  const appNav = isCoffeeSuite ? CS_NAV : isDynamicStats ? DS_NAV : null
+  const navItems = isAppPage && appNav ? appNav : nav
 
   useEffect(() => {
     close()
@@ -36,9 +56,9 @@ export function IndexOverlay() {
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           transition={{ duration: 0.65, ease: EASE }}
         >
-          <nav aria-label="Primary">
+          <nav aria-label={isCoffeeSuite ? 'Coffee Suite' : isDynamicStats ? 'Dynamic Stats' : 'Primary'}>
             <ol>
-              {nav.map((item, i) => (
+              {navItems.map((item, i) => (
                 <li key={item.to} className="border-t border-white/10 last:border-b">
                   <motion.div
                     initial={{ opacity: 0, y: 16 }}
@@ -57,9 +77,11 @@ export function IndexOverlay() {
                           {item.label}
                         </span>
                       </span>
-                      <span className="hidden font-serif text-md italic text-mute-on-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block">
-                        View
-                      </span>
+                      {!isAppPage && (
+                        <span className="hidden font-serif text-md italic text-mute-on-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block">
+                          View
+                        </span>
+                      )}
                     </Link>
                   </motion.div>
                 </li>

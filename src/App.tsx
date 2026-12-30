@@ -17,6 +17,11 @@ import { WritingArticle } from '@/pages/writing/Article'
 import { Visuals } from '@/pages/Visuals'
 import { Watch } from '@/pages/Watch'
 import { About } from '@/pages/About'
+import { DynamicStatsApp } from '@/pages/apps/DynamicStats'
+import { CoffeeSuiteHome } from '@/pages/apps/coffee-suite/Home'
+import { CoffeeSuiteReleases } from '@/pages/apps/coffee-suite/Releases'
+import { CoffeeSuitePrivacy } from '@/pages/apps/coffee-suite/Privacy'
+import { CoffeeSuiteTerms } from '@/pages/apps/coffee-suite/Terms'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -47,6 +52,11 @@ export default function App() {
             <Route path="/visuals" element={<Visuals />} />
             <Route path="/watch" element={<Watch />} />
             <Route path="/about" element={<About />} />
+            <Route path="/apps/dynamic-stats" element={<DynamicStatsApp />} />
+            <Route path="/apps/coffee-suite" element={<CoffeeSuiteHome />} />
+            <Route path="/apps/coffee-suite/releases" element={<CoffeeSuiteReleases />} />
+            <Route path="/apps/coffee-suite/privacy" element={<CoffeeSuitePrivacy />} />
+            <Route path="/apps/coffee-suite/terms" element={<CoffeeSuiteTerms />} />
           </Routes>
         </PageTransition>
       </main>
