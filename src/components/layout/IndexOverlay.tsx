@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { coffeeNav, nav } from '@/content/site'
+import { nav } from '@/content/site'
+import { appFor } from '@/content/apps'
 import { useNav } from '@/lib/nav-context'
 import { NavLink } from '@/components/layout/Masthead'
 
@@ -8,7 +9,7 @@ import { NavLink } from '@/components/layout/Masthead'
 export function IndexOverlay() {
   const { isOpen, close } = useNav()
   const { pathname } = useLocation()
-  const items = pathname.startsWith('/apps/coffee-suite') ? coffeeNav : nav
+  const items = appFor(pathname)?.nav ?? nav
 
   useEffect(() => {
     close()

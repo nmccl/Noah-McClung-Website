@@ -1,4 +1,4 @@
-import { LegalPage, type Clause } from './Legal'
+import { LegalPage, type Clause } from '../Legal'
 
 const sections: Clause[] = [
   {

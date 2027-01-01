@@ -269,9 +269,73 @@
     .clauses li {
       grid-template-columns: 3ch minmax(0, 1fr);
     }
-    .clauses p {
+    .clauses p,
+    .clauses .legal-body {
       grid-column: 2;
     }
+  }
+
+  /* ── legal text: paragraphs, sub-heads, lists and tables inside a clause ── */
+  .legal-intro p + p {
+    margin-top: 0.8em;
+  }
+  .clauses .legal-body > * + * {
+    margin-top: 0.9em;
+  }
+  .clauses .legal-body h3 {
+    margin-top: 1.6em;
+  }
+  .clauses .legal-body > h3:first-child {
+    margin-top: 0;
+  }
+  .clauses .legal-body ul {
+    margin-bottom: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .clauses .legal-body li {
+    display: block;
+    position: relative;
+    padding: 0 0 0 1.6ch;
+    border: 0;
+  }
+  .clauses .legal-body li + li {
+    margin-top: 0.6em;
+  }
+  .clauses .legal-body li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #999;
+  }
+  .clauses .legal-body strong {
+    font-weight: 600;
+  }
+  .clauses .legal-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .clauses .legal-body th,
+  .clauses .legal-body td {
+    padding: 9px 2ch 9px 0;
+    border-top: 1px solid #000;
+    text-align: left;
+    vertical-align: top;
+  }
+  .clauses .legal-body th {
+    font-weight: 400;
+    color: #999;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .clauses .legal-body td:first-child {
+    width: 34%;
+    font-weight: 600;
+  }
+  .clauses .legal-body td:last-child,
+  .clauses .legal-body th:last-child {
+    padding-right: 0;
   }
 
   /* ── long-form reading ── */

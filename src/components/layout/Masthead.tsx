@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { NavItem } from '@/content/site'
+import { appFor } from '@/content/apps'
 import { useNav } from '@/lib/nav-context'
 import { useScramble } from '@/lib/scramble'
 
@@ -47,7 +48,7 @@ export function Masthead() {
   const { pathname } = useLocation()
   const time = useLasVegasTime()
   const label = useScramble(isOpen ? 'Close' : 'Index')
-  const coffee = pathname.startsWith('/apps/coffee-suite')
+  const app = appFor(pathname)
 
   return (
     // Desktop: difference blend, so white type reads black on paper and white over the index.
@@ -58,11 +59,11 @@ export function Masthead() {
       }`}
     >
       <a
-        href={coffee ? '/apps/coffee-suite' : '/'}
+        href={app ? app.home : '/'}
         onClick={close}
         className="justify-self-start py-2.5 no-underline"
       >
-        {coffee ? 'Coffee Suite' : 'Noah McClung'}
+        {app ? app.name : 'Noah McClung'}
       </a>
       <span className="hidden text-[#999] md:block">Las Vegas, NV&nbsp;&nbsp;{time}</span>
       <button

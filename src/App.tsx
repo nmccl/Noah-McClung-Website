@@ -16,6 +16,9 @@ import { NotFound } from '@/pages/NotFound'
 import { CoffeeSuiteReleases } from '@/pages/apps/coffee-suite/Releases'
 import { CoffeeSuitePrivacy } from '@/pages/apps/coffee-suite/Privacy'
 import { CoffeeSuiteTerms } from '@/pages/apps/coffee-suite/Terms'
+import { DynamicStatsPrivacy } from '@/pages/apps/dynamic-stats/Privacy'
+import { DynamicStatsTerms } from '@/pages/apps/dynamic-stats/Terms'
+import { DynamicStatsUpdates } from '@/pages/apps/dynamic-stats/Updates'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -26,8 +29,9 @@ function ScrollToTop() {
 }
 
 /*
- * The home page (public/noah-home.html) and the Coffee Suite page
- * (public/apps/coffee-suite/index.html) are static. Every other route is
+ * The home page (public/noah-home.html), the Coffee Suite page
+ * (public/apps/coffee-suite/index.html) and the Dynamic Stats page
+ * (public/work/dynamic-stats/index.html) are static. Every other route is
  * rendered here; vite.config.ts writes a copy of this app's index.html into
  * each route's folder at build time so those URLs load it directly.
  * Keep ROUTES in vite.config.ts in step with this list.
@@ -51,6 +55,9 @@ export default function App() {
             <Route path="/apps/coffee-suite/releases" element={<CoffeeSuiteReleases />} />
             <Route path="/apps/coffee-suite/privacy" element={<CoffeeSuitePrivacy />} />
             <Route path="/apps/coffee-suite/terms" element={<CoffeeSuiteTerms />} />
+            <Route path="/work/dynamic-stats/updates" element={<DynamicStatsUpdates />} />
+            <Route path="/work/dynamic-stats/privacy" element={<DynamicStatsPrivacy />} />
+            <Route path="/work/dynamic-stats/terms" element={<DynamicStatsTerms />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </PageTransition>

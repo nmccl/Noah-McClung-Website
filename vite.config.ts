@@ -32,6 +32,9 @@ const ROUTES = [
   '/apps/coffee-suite/releases',
   '/apps/coffee-suite/privacy',
   '/apps/coffee-suite/terms',
+  '/work/dynamic-stats/updates',
+  '/work/dynamic-stats/privacy',
+  '/work/dynamic-stats/terms',
 ]
 
 const HOME = path.resolve('./public/noah-home.html')

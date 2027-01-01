@@ -27,10 +27,3 @@ export const nav: NavItem[] = [
   { label: 'About', note: 'Noah', to: '/about' },
   { label: 'Contact', note: 'An email away', to: '/#contact', external: true },
 ]
-
-export const coffeeNav: NavItem[] = [
-  { label: 'Noah McClung', note: 'Home', to: '/', external: true },
-  { label: 'Releases', note: 'What’s new', to: '/apps/coffee-suite/releases' },
-  { label: 'Privacy', note: 'Nothing collected', to: '/apps/coffee-suite/privacy' },
-  { label: 'Terms', note: 'Terms of use', to: '/apps/coffee-suite/terms' },
-]
