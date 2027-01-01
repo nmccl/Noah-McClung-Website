@@ -50,8 +50,13 @@ export function Masthead() {
   const coffee = pathname.startsWith('/apps/coffee-suite')
 
   return (
-    // difference blend: white type reads black on paper and white over the index
-    <header className="fixed inset-x-0 top-0 z-50 grid grid-cols-2 items-center px-[var(--g)] py-3 text-[13px] text-white mix-blend-difference md:grid-cols-[1fr_auto_1fr]">
+    // Desktop: difference blend, so white type reads black on paper and white over the index.
+    // Phones: a solid paper bar, so text scrolling up under it never collides with the nav.
+    <header
+      className={`fixed inset-x-0 top-0 z-50 grid grid-cols-2 items-center px-[var(--g)] pt-[max(12px,env(safe-area-inset-top))] pb-3 text-[13px] text-white mix-blend-difference transition-colors duration-300 md:grid-cols-[1fr_auto_1fr] phone:mix-blend-normal ${
+        isOpen ? 'phone:bg-transparent' : 'phone:bg-white phone:text-black'
+      }`}
+    >
       <a
         href={coffee ? '/apps/coffee-suite' : '/'}
         onClick={close}
@@ -70,7 +75,7 @@ export function Masthead() {
         <span>{label}</span>
         <i
           aria-hidden="true"
-          className="block w-[22px] border-x-0 border-solid border-white transition-[height] duration-300"
+          className="block w-[22px] border-x-0 border-solid border-current transition-[height] duration-300"
           style={
             isOpen
               ? { height: 1.5, borderTopWidth: 1.5, borderBottomWidth: 0 }

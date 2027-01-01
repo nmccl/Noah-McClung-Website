@@ -14,24 +14,24 @@ export function Footer() {
 
   if (pathname.startsWith('/apps/coffee-suite')) {
     return (
-      <footer className="mt-[clamp(72px,12vw,180px)] flex flex-wrap justify-between gap-4 border-t border-black px-[var(--g)] pt-5 pb-7 text-[13px]">
+      <footer className="mt-[clamp(72px,12vw,180px)] flex flex-wrap justify-between gap-4 border-t border-black px-[var(--g)] pt-5 pb-[max(28px,env(safe-area-inset-bottom))] text-[13px]">
         <span>
           Made by <a href="/">Noah McClung</a>, Las Vegas, NV
         </span>
-        <span className="flex flex-wrap gap-x-6 gap-y-1">
-          <a href="/apps/coffee-suite" className="no-underline hover:font-bold">
+        <span className="-my-2.5 flex flex-wrap gap-x-6">
+          <a href="/apps/coffee-suite" className="py-2.5 no-underline hover:font-bold">
             Coffee Suite
           </a>
-          <Link to="/apps/coffee-suite/releases" className="no-underline hover:font-bold">
+          <Link to="/apps/coffee-suite/releases" className="py-2.5 no-underline hover:font-bold">
             Releases
           </Link>
-          <Link to="/apps/coffee-suite/privacy" className="no-underline hover:font-bold">
+          <Link to="/apps/coffee-suite/privacy" className="py-2.5 no-underline hover:font-bold">
             Privacy
           </Link>
-          <Link to="/apps/coffee-suite/terms" className="no-underline hover:font-bold">
+          <Link to="/apps/coffee-suite/terms" className="py-2.5 no-underline hover:font-bold">
             Terms
           </Link>
-          <a href={`mailto:${site.email}?subject=Coffee%20Suite`} className="no-underline hover:font-bold">
+          <a href={`mailto:${site.email}?subject=Coffee%20Suite`} className="py-2.5 no-underline hover:font-bold">
             Support
           </a>
         </span>
@@ -40,7 +40,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="mt-[clamp(96px,16vw,240px)] px-[var(--g)] pb-7">
+    <footer className="mt-[clamp(96px,16vw,240px)] px-[var(--g)] pb-[max(28px,env(safe-area-inset-bottom))]">
       <h2 className="max-w-[17ch] text-[clamp(38px,5.6vw,104px)] leading-[0.98] font-light tracking-[-0.055em] text-balance">
         Building in Las Vegas. Open to working with&nbsp;you.
       </h2>

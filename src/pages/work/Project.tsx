@@ -26,10 +26,10 @@ function Gallery({ project }: { project: WorkItem }) {
 
   if (kind === 'phone') {
     return (
-      <div className="sec -mx-[var(--g)] overflow-x-auto px-[var(--g)] [scrollbar-width:none]">
-        <ul className="flex gap-[clamp(12px,2vw,28px)] p-0">
+      <div className="sec -mx-[var(--g)] snap-x snap-mandatory scroll-px-[var(--g)] overflow-x-auto overscroll-x-contain px-[var(--g)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="flex w-max gap-[clamp(12px,2vw,28px)] p-0">
           {images.map((img, i) => (
-            <li key={img.src} className="w-[clamp(180px,21vw,320px)] flex-none">
+            <li key={img.src} className="w-[clamp(200px,21vw,320px)] flex-none snap-start">
               <img src={img.src} alt={img.alt} className="block w-full" loading={i > 1 ? 'lazy' : undefined} />
               <span className="dim small mt-2 block">
                 {String(i + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
@@ -133,8 +133,12 @@ export function Project() {
   const project = work.find((p) => p.slug === slug)
   if (!project) return <Navigate to="/work" replace />
   if (project.href) {
-    window.location.replace(project.href)
-    return null
+    // a static page: load it for real, unless the server sent us here for it (that would loop)
+    if (project.href.replace(/\/$/, '') !== window.location.pathname.replace(/\/$/, '')) {
+      window.location.replace(project.href)
+      return null
+    }
+    return <Navigate to="/work" replace />
   }
   return <ProjectPage project={project} />
 }

@@ -5,9 +5,7 @@ import { Masthead } from '@/components/layout/Masthead'
 import { IndexOverlay } from '@/components/layout/IndexOverlay'
 import { PageTransition } from '@/components/layout/PageTransition'
 import { Footer } from '@/components/layout/Footer'
-import { Home } from '@/pages/Home'
 import { Work } from '@/pages/Work'
-import { DynamicStats } from '@/pages/work/DynamicStats'
 import { Project } from '@/pages/work/Project'
 import { Writing } from '@/pages/Writing'
 import { WritingArticle } from '@/pages/writing/Article'
@@ -43,16 +41,13 @@ export default function App() {
       <main>
         <PageTransition>
           <Routes>
-            <Route path="/" element={<Home />} />
             <Route path="/work" element={<Work />} />
-            <Route path="/work/dynamic-stats" element={<DynamicStats />} />
             <Route path="/work/:slug" element={<Project />} />
             <Route path="/writing" element={<Writing />} />
             <Route path="/writing/:slug" element={<WritingArticle />} />
             <Route path="/visuals" element={<Visuals />} />
             <Route path="/watch" element={<Watch />} />
             <Route path="/about" element={<About />} />
-            <Route path="/apps/dynamic-stats" element={<DynamicStats />} />
             <Route path="/apps/coffee-suite/releases" element={<CoffeeSuiteReleases />} />
             <Route path="/apps/coffee-suite/privacy" element={<CoffeeSuitePrivacy />} />
             <Route path="/apps/coffee-suite/terms" element={<CoffeeSuiteTerms />} />

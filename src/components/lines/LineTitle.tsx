@@ -97,7 +97,9 @@ export function LineTitle({
       // fit the longest row to the width, capped by the viewport height
       g.font = `600 100px ${FF}`
       const widest = Math.max(...lines.map((t) => g.measureText(t).width * 0.965))
-      const fs = Math.min((W / widest) * 100, innerHeight * maxSize)
+      // the small viewport height: it does not change as the iPhone toolbars collapse
+      const vh = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight)
+      const fs = Math.min((W / widest) * 100, vh * maxSize)
       const lh = fs * 0.89
       H = Math.ceil(fs * 0.8 + lh * (lines.length - 1) + fs * 0.24)
       el.style.height = H + 'px'
@@ -188,6 +190,9 @@ export function LineTitle({
       mouse.x = mouse.y = -999
     }
     const onResize = () => {
+      // iOS fires resize whenever the address bar collapses or returns while scrolling;
+      // only a change of width (rotation, window resize) should redraw the title
+      if (el.clientWidth === W) return
       size()
       kick()
       if (calm) frame(performance.now())

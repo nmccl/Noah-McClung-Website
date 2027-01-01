@@ -32,7 +32,7 @@ export function IndexOverlay() {
     <nav
       id="index"
       aria-label="Index"
-      className="fixed inset-0 z-40 flex flex-col justify-center bg-black px-[var(--g)] pt-[70px] pb-7 text-white transition-[opacity,visibility] duration-300"
+      className="fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto overscroll-contain bg-black px-[var(--g)] pt-[70px] pb-[max(28px,env(safe-area-inset-bottom))] text-white transition-[opacity,visibility] duration-300"
       style={{ opacity: isOpen ? 1 : 0, visibility: isOpen ? 'visible' : 'hidden' }}
     >
       {items.map((item) => (

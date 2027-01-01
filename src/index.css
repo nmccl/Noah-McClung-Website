@@ -14,6 +14,16 @@
   font-display: block;
 }
 
+/* a phone either way up: narrow, or short (held sideways) */
+@custom-variant phone {
+  @media (max-width: 767px) {
+    @slot;
+  }
+  @media (max-height: 500px) {
+    @slot;
+  }
+}
+
 @theme {
   --font-sans: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
   --font-serif: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -26,7 +36,8 @@
 
 @layer base {
   :root {
-    --g: clamp(18px, 3.4vw, 56px);
+    /* the gutter never sits under a notch or the rounded corners in landscape */
+    --g: max(clamp(18px, 3.4vw, 56px), env(safe-area-inset-left), env(safe-area-inset-right));
     --dim: #999;
   }
 
@@ -38,6 +49,10 @@
   html {
     background: #fff;
     color-scheme: light;
+    /* stop iOS enlarging text when the phone turns sideways */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -73,6 +88,11 @@
 
 @layer components {
   /* ── type ── */
+  .big,
+  .h2,
+  .row b {
+    overflow-wrap: break-word;
+  }
   .big {
     font-weight: 300;
     letter-spacing: -0.055em;
@@ -129,6 +149,12 @@
     padding-bottom: 14px;
     margin-bottom: 0;
   }
+  /* small label links get a finger-sized hit area without moving the type */
+  .label a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
   @media (max-width: 760px) {
     .split {
       grid-template-columns: 1fr;
@@ -151,14 +177,25 @@
     cursor: pointer;
     border-radius: 0;
   }
-  .btn.on,
-  .btn:hover {
+  .btn.on {
     background: #000;
     color: #fff;
   }
-  .btn.on:hover {
-    background: none;
-    color: #000;
+  /* hover only where there is a pointer: on a phone a tapped button would stay inverted */
+  @media (hover: hover) {
+    .btn:hover {
+      background: #000;
+      color: #fff;
+    }
+    .btn.on:hover {
+      background: none;
+      color: #000;
+    }
+  }
+  .btn:active {
+    background: #000;
+    color: #fff;
+    opacity: 0.8;
   }
 
   /* ── list rows, the index's big light type reused for archives ── */
@@ -183,9 +220,14 @@
     letter-spacing: -0.055em;
     transition: font-weight 0.2s;
   }
-  .row:hover b,
-  .row:focus-visible b {
+  .row:focus-visible b,
+  .row:active b {
     font-weight: 700;
+  }
+  @media (hover: hover) {
+    .row:hover b {
+      font-weight: 700;
+    }
   }
   .row p {
     grid-column: 2 / 4;
@@ -234,6 +276,7 @@
 
   /* ── long-form reading ── */
   .prose {
+    overflow-wrap: break-word;
     max-width: 68ch;
     font-size: 16px;
     line-height: 1.75;

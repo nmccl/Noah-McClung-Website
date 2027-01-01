@@ -9,8 +9,10 @@ import { writing } from './src/content/writing.ts'
 /*
  * The site is two kinds of page:
  *
- *   - static pages in public/: the home page (public/noah-home.html, served at /)
- *     and Coffee Suite (public/apps/coffee-suite/index.html);
+ *   - static pages in public/, served exactly as they are: the home page
+ *     (public/noah-home.html, served at /), Coffee Suite
+ *     (public/apps/coffee-suite/index.html) and Dynamic Stats
+ *     (public/work/dynamic-stats/index.html);
  *   - everything else, rendered by the React app (index.html + src/).
  *
  * The home page takes /index.html, so the React app's entry is written to
@@ -27,7 +29,6 @@ const ROUTES = [
   '/about',
   '/visuals',
   '/watch',
-  '/apps/dynamic-stats',
   '/apps/coffee-suite/releases',
   '/apps/coffee-suite/privacy',
   '/apps/coffee-suite/terms',
@@ -36,7 +37,7 @@ const ROUTES = [
 const HOME = path.resolve('./public/noah-home.html')
 
 /** Static directories in public/ that are served through their index.html. */
-const STATIC_DIRS = ['/apps/coffee-suite']
+const STATIC_DIRS = ['/apps/coffee-suite', '/work/dynamic-stats']
 
 function staticPagesPlugin(): Plugin {
   let outDir = 'dist'

@@ -20,6 +20,8 @@ export const work: WorkItem[] = [
   {
     number: '01',
     slug: 'dynamic-stats',
+    // a static page (public/work/dynamic-stats/index.html), so links to it are full page loads
+    href: '/work/dynamic-stats',
     linkLabel: 'Landing page',
     gallery: {
       kind: 'phone',
@@ -31,7 +33,7 @@ export const work: WorkItem[] = [
     category: 'iOS',
     title: 'Dynamic Stats',
     tagline: 'Analytics, right in your Island.',
-    url: 'https://nmccl.github.io/DynamicStats-LandingPage/',
+    url: '/work/dynamic-stats',
     description:
       'Dynamic Stats puts live numbers on your phone the moment you ship. YouTube views, App Store downloads, Instagram and TikTok metrics, and more, tracked automatically in the Dynamic Island, Lock Screen, and StandBy without ever opening the app.',
     year: 2026,
